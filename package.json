@@ -1,0 +1,26 @@
+{
+  "name": "wfguard",
+  "version": "0.1.0",
+  "description": "Zero-dependency GitHub Actions workflow security & supply-chain auditor (CLI, SARIF 2.1.0, Worker API, Web UI).",
+  "type": "module",
+  "main": "src/analyzer.js",
+  "bin": {
+    "wfguard": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "audit": "node src/cli.js"
+  },
+  "keywords": [
+    "github-actions",
+    "security",
+    "sarif",
+    "supply-chain",
+    "linter",
+    "devsecops"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
