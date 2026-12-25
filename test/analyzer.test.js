@@ -23,6 +23,7 @@ jobs:
         run: |
           echo "PR: \${{ github.event.pull_request.title }}"
           echo "TITLE=\${{ github.event.pull_request.title }}" >> $GITHUB_ENV
+          curl -sSL https://example.com/install.sh | bash
       - name: Bad secret
         env:
           TOKEN: ${["ghp", "1234567890abcdef1234567890abcdef1234"].join("_")}
@@ -68,6 +69,7 @@ test("detects critical and high findings in vulnerable workflow", () => {
   assert.ok(ruleIds.has("WFG009"), "should detect self-hosted runner on PR (WFG009)");
   assert.ok(ruleIds.has("WFG010"), "should detect unpinned container image (WFG010)");
   assert.ok(ruleIds.has("WFG011"), "should detect GITHUB_ENV injection (WFG011)");
+  assert.ok(ruleIds.has("WFG013"), "should detect curl|bash (WFG013)");
 
   assert.equal(report.grade, "F");
   assert.ok(report.score < 50);
