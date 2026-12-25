@@ -185,6 +185,17 @@ export const RULE_CATALOG = [
       "This workflow targets a deprecated or brownout-scheduled GitHub runner image that may break CI builds.",
     remediation: "Upgrade `runs-on` to a current runner image such as `ubuntu-24.04` or `ubuntu-latest`.",
   },
+  {
+    id: "WFG013",
+    title: "Unverified Remote Script Execution (curl/wget piped to shell)",
+    severity: "high",
+    cwe: "CWE-829",
+    category: "supply-chain",
+    description:
+      "Piping a remote URL directly into `bash` or `sh` bypasses integrity verification and exposes CI runners to remote tampering.",
+    remediation:
+      "Download the script/binary, verify its SHA-256 checksum against a pinned digest, then execute.",
+  },
 ];
 
 export function runAllRules({ data, lines, rawLines }) {
@@ -454,6 +465,20 @@ export function runAllRules({ data, lines, rawLines }) {
             step: stepLabel,
             message: "Untrusted event data is written to `$GITHUB_ENV` or `$GITHUB_PATH`.",
             fix: "Avoid writing untrusted PR/issue data to GITHUB_ENV/GITHUB_PATH; sanitize or use step outputs.",
+          });
+        }
+
+        // WFG013: Unverified remote script piped to shell
+        if (/\b(?:curl|wget)\b[^\n]*\|\s*(?:ba)?sh\b/.test(runText)) {
+          findings.push({
+            ruleId: "WFG013",
+            severity: "high",
+            cwe: "CWE-829",
+            line: runLine,
+            job: jobId,
+            step: stepLabel,
+            message: "Remote script is piped directly into shell (`curl/wget | sh/bash`) without checksum verification.",
+            fix: "Download the script, verify its SHA-256 checksum, then execute.",
           });
         }
       }
