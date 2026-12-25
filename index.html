@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>wfguard — GitHub Actions Security &amp; Reliability Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>wfguard</h1>
+      <span class="badge-tag">GitHub Actions Auditor</span>
+    </div>
+    <div class="toolbar">
+      <button id="btn-sample" type="button">Load Vulnerable Sample</button>
+      <label class="btn" for="file-upload" style="cursor:pointer;">
+        Upload .yml
+        <input id="file-upload" type="file" accept=".yml,.yaml" hidden />
+      </label>
+      <button id="btn-export-json" type="button">Export JSON</button>
+      <button id="btn-export-sarif" type="button">Export SARIF 2.1.0</button>
+      <button id="btn-audit" class="primary" type="button">Run Audit</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Workflow YAML</h2>
+        <span id="filename-label" class="finding-meta">.github/workflows/ci.yml</span>
+      </div>
+      <div class="repo-bar">
+        <input id="repo-input" type="text" placeholder="Optional: owner/repo (e.g. TheMoonlightLabs/wfguard) via Worker API" />
+        <button id="btn-fetch-repo" type="button">Fetch &amp; Audit</button>
+      </div>
+      <div class="editor-wrap">
+        <div id="line-numbers" class="line-numbers">1</div>
+        <textarea id="yaml-input" spellcheck="false" placeholder="Paste your .github/workflows/*.yml here..."></textarea>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Audit Findings</h2>
+        <div class="input-tabs">
+          <select id="severity-filter" class="filter-select" aria-label="Filter by severity">
+            <option value="all">All Severities</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+      <div id="summary-strip" class="summary-strip">
+        <span class="stat-pill">Run an audit to see findings</span>
+      </div>
+      <div id="findings-list" class="findings-list">
+        <div class="empty-state">
+          Paste a GitHub Actions workflow or click <strong>Load Vulnerable Sample</strong>, then click <strong>Run Audit</strong>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
